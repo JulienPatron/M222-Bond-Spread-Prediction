@@ -3,8 +3,8 @@
 # puis prévision propre à chaque obligation : interpolation entre les buckets voisins, plus une correction par
 # régression (retour vers les pairs, retournement du mois précédent)
 #
-# Données (dossier data/) : bonds.parquet et factors.parquet (OSBAP), ratings_bloomberg.parquet (notes S&P,
-# Moody's, Fitch). Le script écrit ses résultats dans data/, lus par app.py.
+# Données (dossier data/) : bonds.parquet et factors.parquet (OSBAP), bloomberg.parquet (notes S&P, Moody's,
+# Fitch et nom de chaque obligation). Le script écrit ses résultats dans data/, lus par app.py.
 # Les notes Bloomberg commencent en 2007 : train 2007-2016, test 2017-2024.
 # Librairies : pandas, numpy, scipy, statsmodels, pyarrow
 
@@ -71,7 +71,7 @@ bonds["date"] = pd.to_datetime(bonds["date"])
 bonds = bonds[(bonds["cs"] > 0) & (bonds["cs"] < 0.5) & bonds["md_dur"].notna()]
 bonds = bonds[(bonds["date"] >= DEBUT) & (bonds["date"] <= FIN_TEST)]
 
-notes = pd.read_parquet(DOSSIER / "ratings_bloomberg.parquet")
+notes = pd.read_parquet(DOSSIER / "bloomberg.parquet")
 notes[["note_sp", "note_moody", "note_fitch"]] = notes[["rtg_sp", "rtg_moody", "rtg_fitch"]]   # libellés, pour l'app
 # Chaque libellé distinct est converti une seule fois (beaucoup plus rapide que ligne par ligne)
 for colonne, echelle in [("rtg_sp", ECHELLE_SP), ("rtg_moody", ECHELLE_MOODY), ("rtg_fitch", ECHELLE_SP)]:

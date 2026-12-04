@@ -14,7 +14,6 @@ import streamlit as st
 from scipy import stats
 
 DOSSIER = Path(__file__).parent / "data"     # dossier data/ à côté de ce script
-NOMS = DOSSIER / "noms_bloomberg.parquet"     # nom Bloomberg (ticker, coupon, échéance)
 TRANCHES = ["court", "moyen", "long"]
 LIBELLES_TRANCHES = {"court": "< 3 ans", "moyen": "3 à 5 ans", "long": "> 5 ans"}
 ECHELLE = ["", "AAA", "AA+", "AA", "AA-", "A+", "A", "A-", "BBB+", "BBB", "BBB-", "BB+", "BB", "BB-",
@@ -50,15 +49,11 @@ def charger(version):
     # Libellé lisible de chaque obligation pour la recherche
     fiches = pd.DataFrame({"cusip": obligations["cusip"].unique()})
     fiches["isin"] = fiches["cusip"].map(isin)
-    if os.path.exists(NOMS):
-        noms = pd.read_parquet(NOMS)
-        fiches = fiches.merge(noms, on="cusip", how="left")
-        # name Bloomberg = ticker, coupon, échéance (ex. "JPM 4 ¼ 10/01/27") ; cpn = type de coupon (FIXED, DEFAULTED...)
-        fiches["libelle"] = fiches["name"].fillna("?") + " | " + fiches["isin"]
-        fiches.loc[fiches["cpn"].notna() & (fiches["cpn"] != "FIXED"), "libelle"] += " | " + fiches["cpn"].str.lower()
-    else:
-        fiches["libelle"] = fiches["isin"]
-        fiches["cpn"] = None
+    noms = pd.read_parquet(DOSSIER / "bloomberg.parquet", columns=["cusip", "name", "cpn"]).drop_duplicates("cusip")
+    fiches = fiches.merge(noms, on="cusip", how="left")
+    # name Bloomberg = ticker, coupon, échéance (ex. "JPM 4 ¼ 10/01/27") ; cpn = type de coupon (FIXED, DEFAULTED...)
+    fiches["libelle"] = fiches["name"].fillna("?") + " | " + fiches["isin"]
+    fiches.loc[fiches["cpn"].notna() & (fiches["cpn"] != "FIXED"), "libelle"] += " | " + fiches["cpn"].str.lower()
     obligations = obligations.merge(fiches[["cusip", "isin", "libelle", "cpn"]], on="cusip")
     return buckets, obligations, historique, dm, parametres
 
