@@ -1,0 +1,31 @@
+A | court              d=0 p=0 q=0 k=1
+A | long               d=0 p=0 q=0 k=1
+A | moyen              d=0 p=0 q=0 k=1
+AA et plus | court     d=0 p=0 q=0 k=1
+AA et plus | long      d=0 p=0 q=0 k=1
+AA et plus | moyen     d=0 p=0 q=0 k=1
+B | court              d=0 p=0 q=0 k=1
+B | long               d=0 p=0 q=0 k=1
+B | moyen              d=0 p=0 q=0 k=1
+BB | court             d=0 p=0 q=0 k=1
+BB | long              d=0 p=0 q=0 k=1
+BB | moyen             d=0 p=0 q=0 k=1
+BBB | court            d=0 p=0 q=0 k=1
+BBB | long             d=0 p=0 q=0 k=1
+BBB | moyen            d=0 p=0 q=0 k=1
+CCC et moins | court   d=0 p=0 q=0 k=1
+CCC et moins | long    d=0 p=0 q=0 k=5
+CCC et moins | moyen   d=0 p=0 q=0 k=1
+
+Correction : constante +0.0013, écart au bucket -0.0570, variation passée -0.2265
+
+Observations : 790840
+Modèle       RMSE 23.56 % | MAE 14.06 %
+Random walk  RMSE 24.38 % | MAE 14.37 %
+Sens prévu juste : 55.2%
+
+Diebold-Mariano, modèle contre random walk
+perte quadratique : stat -5.68, p-value 0.000
+perte absolue : stat -3.97, p-value 0.000
+
+Fichiers de l'app écrits dans data/
