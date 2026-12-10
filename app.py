@@ -174,14 +174,12 @@ with onglets[0]:
             st.markdown(f"**{r.nom}**")
             st.caption(f"{r['isin']} · Rating {ECHELLE[int(r.cran)]} ({agences}) · Duration {r.md_dur:.1f} ans · "
                        f"{r.classe}, {LIBELLES_TRANCHES[r.tranche]}")
-            c = st.columns(5 if passe else 4)
+            c = st.columns(4)
             c[0].metric("Spread actuel", f"{r.cs:.2%}")
             c[1].metric(f"Prévu fin {cible:%m/%Y} ({np.exp(r.prevision_obligation) - 1:+.1%})",
                         f"{r.cs * np.exp(r.prevision_obligation):.2%}")
             c[2].metric("IC 95 % bas", f"{r.cs * np.exp(r.bas_obligation):.2%}")
             c[3].metric("IC 95 % haut", f"{r.cs * np.exp(r.haut_obligation):.2%}")
-            if passe and pd.notna(r.cs_suivant):
-                c[4].metric(f"Réalisé ({r.cs_suivant / r.cs - 1:+.1%})", f"{r.cs_suivant:.2%}")
             c = st.columns(2)
             c[0].dataframe(table_voisins(r, b), hide_index=True, width="stretch", row_height=24, column_config={
                 "poids": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%.0f %%"),
